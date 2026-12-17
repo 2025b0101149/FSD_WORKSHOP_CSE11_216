@@ -1,6 +1,9 @@
-import express from "express";
-import os from "os";
-import dotenv from "dotenv";
+import express from 'express';
+import cors from 'cors';
+import os from 'os';
+import dotenv from 'dotenv';
+import connectDB from './db.js';
+import Student from "./models/student.js";
 
 dotenv.config();
 
@@ -62,37 +65,35 @@ app.get("/user", (req, res) => {
   }
 });
 
-app.post("/create", (req, res) => {
+app.post("/test-db", async (req, res) => {
   try {
-    const { name, email } = req.body;
+    const student = await Student.create({
+      name: "Rahul Sharma",
+      email: "rahul@gmail.com",
+      course: "MERN Stack",
+    });
 
-    if (!name || !email) {
-      return res
-        .status(400)
-        .json({ error: "Missing required fields: name or email" });
-    }
-    const newUser = { id: userData.length + 1, name, email };
-    userData.push(newUser);
     res.status(201).json({
-      msg: "User created successfully",
-      data: newUser,
+      message: "Data inserted successfully!",
+      data: student,
     });
   } catch (error) {
-    res
-      .status(500)
-      .json({ error: "Internal Server Error", details: error.message });
+    res.status(500).json({
+      message: error.message,
+    });
   }
 });
+// Fetch students
+app.get("/test-db", async (req, res) => {
+  try {
+    const students = await Student.find();
 
-app.get("/user/:id", (req, res) => {
-  const userId = parseInt(req.params.id);
-  const user = userData.find((u) => u.id === userId);
-
-  if (!user) {
-    return res.status(404).json({ error: "User not found" });
+    res.status(200).json(students);
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
   }
-
-  res.status(200).json({ msg: "User retrieved successfully", data: user });
 });
 
 app.put("/user/:id", (req, res) => {
@@ -170,7 +171,15 @@ app.post("/registered", (req, res) => {
   }
 });
 
-const port = process.env.PORT;
-app.listen(port, () => {
+const port = process.env.PORT || 3000;
+const startServer = async () => {
+  await connectDB();
+  app.listen(port, () => {
     console.log(`Server running on http://localhost:${port}`);
+  });
+};
+
+startServer().catch((error) => {
+  console.error("Failed to start server:", error.message);
+  process.exitCode = 1;
 });
