@@ -1,7 +1,7 @@
 {
   "name": "hrms",
   "version": "1.0.0",
-  "description": "A simple employee management REST API for the HRMS workshop",
+  "description": "Employee management REST API for the HRMS workshop",
   "main": "server.js",
   "type": "module",
   "scripts": {
