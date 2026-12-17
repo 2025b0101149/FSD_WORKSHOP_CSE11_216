@@ -2,6 +2,8 @@
 
 This project includes the Express API and React frontend for the workshop HRMS.
 
+The React application is served from the `Frontend` directory.
+
 A simple Human Resource Management System (HRMS) built with Node.js, Express, MongoDB, and React.
 
 ## Prerequisites
