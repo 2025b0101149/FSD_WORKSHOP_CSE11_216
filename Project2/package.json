@@ -1,0 +1,20 @@
+{
+  "name": "workshop-hrms",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "admin": "node Backend/admin.js",
+    "build": "vite build Frontend",
+    "start": "node Backend/hrms.js",
+    "dev": "vite Frontend"
+  },
+  "dependencies": {
+    "axios": "1.22.0",
+    "bootstrap": "5.3.9",
+    "dotenv": "16.6.1",
+    "express": "5.3.0",
+    "mongoose": "8.24.13",
+    "react":"18.3.1","react-dom":"18.3.1","react-router-dom":"6.30.6"
+  },
+  "devDependencies":{"vite":"6.4.6"}
+}
