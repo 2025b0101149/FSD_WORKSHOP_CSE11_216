@@ -1,6 +1,6 @@
 {
   "name": "workshop-hrms",
-  "description": "Workshop HRMS with an Express API and React frontend",
+  "description": "Workshop HRMS application with Express API and React frontend",
   "private": true,
   "type": "module",
   "scripts": {
