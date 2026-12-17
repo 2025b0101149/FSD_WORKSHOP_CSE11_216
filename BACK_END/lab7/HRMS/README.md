@@ -22,6 +22,8 @@ The API is available at `http://localhost:3000`. Employee data persists in `data
 
 Use `GET /` for the basic health/status response.
 
+API requests should use JSON with the `Content-Type: application/json` header.
+
 ## Employee fields
 
 Required: `employeeId`, `name`, `email`, `department`, `designation`, and `salary`.
