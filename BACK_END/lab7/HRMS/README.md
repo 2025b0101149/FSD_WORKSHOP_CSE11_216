@@ -20,6 +20,8 @@ A simple Express REST API for managing employee records. Records are stored loca
 
 The API is available at `http://localhost:3000`. Employee data persists in `data/employees.json`, which is created the first time a record is posted.
 
+Use `GET /` for the basic health/status response.
+
 ## Employee fields
 
 Required: `employeeId`, `name`, `email`, `department`, `designation`, and `salary`.

@@ -26,7 +26,7 @@ let registeredData = [
 
 app.get("/", (req, res) => {
   try {
-    res.status(200).json({ msg: "Welcome to Express Server" });
+    res.status(200).json({ msg: "Welcome to Express Server", status: "ok" });
   } catch (error) {
     res
       .status(500)

@@ -10,6 +10,7 @@ app.get("/", (req, res) => {
     status: "ok",
     service: "HRMS Employee API",
     message: "HRMS Employee API is running",
+    timestamp: new Date().toISOString(),
   });
 });
 

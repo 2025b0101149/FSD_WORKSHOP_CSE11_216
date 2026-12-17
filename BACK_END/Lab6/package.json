@@ -1,7 +1,7 @@
 {
   "name": "lab6",
   "version": "1.0.0",
-  "description": "",
+  "description": "Express lab server for student API exercises",
   "main": "index.js",
   "scripts": {
     "dev": "nodemon expressServer.js"
