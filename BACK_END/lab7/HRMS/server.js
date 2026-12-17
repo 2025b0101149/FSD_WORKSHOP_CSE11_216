@@ -6,7 +6,11 @@ const app = express();
 app.use(express.json());
 
 app.get("/", (req, res) => {
-  res.json({ message: "HRMS Employee API is running" });
+  res.json({
+    status: "ok",
+    service: "HRMS Employee API",
+    message: "HRMS Employee API is running",
+  });
 });
 
 app.use("/api/employees", employeeRoutes);
@@ -31,5 +35,5 @@ app.use((error, req, res, next) => {
 const port = process.env.PORT || 3000;
 app.listen(port, () => {
   console.log(`HRMS API running at http://localhost:${port}`);
-  console.log("Employee data is stored locally in data/employees.json");
+  console.log("Employee data is stored locally in BACK_END/lab7/HRMS/data/employees.json");
 });
