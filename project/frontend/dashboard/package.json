@@ -1,6 +1,6 @@
 {
   "name": "dashboard",
-  "description": "Workshop React and Vite dashboard application",
+  "description": "Workshop React and Vite dashboard application for local development",
   "private": true,
   "version": "0.0.0",
   "type": "module",
